@@ -1,0 +1,38 @@
+<?php require('template/header.phtml') ?>
+<main>
+    <div class = "container py-4">
+         <div class = "p-5 mb-4 bg-body-tertiary rounded-3">
+<!--             //creates a header-->
+             <div class = "cointainer-fluid py-5">
+                 <h1 class = "display-5 fw-bold">Welcome to PetWatch</h1>
+             </div>
+             <p class = "col-md-8 fs-4">
+                 The UK's leading website for reporting and finding lost pets. Check out the links below to browse for currently lost pets or to login.
+             </p>
+         </div>
+        <div class = "row">
+            <div class="col-md-6">
+                <div class="h-100 p-5 bg-body-tertiary border rounded-3">
+                    <h2>Browse</h2>
+                    <p>Browse our website to see all currently lost and found pets and to report sightings of any pets you see</p>
+<!--                    //creates a link button to the browse page-->
+                    <p>
+                        <a class = "btn btn-primary btn-lg" href="browse.php" role = "button">Browse >></a>
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="h-100 p-5 bg-body-tertiary border rounded-3">
+                    <h2>Login</h2>
+                    <p>Click the button down below to log in to your account</p>
+<!--                    //creates a link button to the login page-->
+                    <p>
+                        <a class = "btn btn-primary btn-lg" href="login.php" role = "button">Login >></a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<?php require('template/footer.phtml') ?>

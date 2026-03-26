@@ -1,0 +1,52 @@
+<?php require('template/header.phtml') ?>
+
+<?php
+
+if (!isset($_SESSION["login"])) { //checks to see if there is no user logged in
+    echo '  
+            <form method="post" action="" class="form text-primary">
+                
+                <div class="col">
+                <div class="card mb-4 rounded-3 shadow-sm">
+                    <div class="card-header py-3">
+                        <h4 class="my-0 fw-normal">Sign in</h4>
+                    </div>
+                    <div class="card-body">
+                      <div class="form-floating mb-3">
+                            <input type="text" name="username" class="form-control" id="floatingInput" placeholder="username">
+                           <label for="floatingInput">Username</label>
+                     </div>
+                     <div class="form-floating">
+                           <input type="password" name="password" class="form-control" id="floatingPassword" placeholder="Password">
+                          <label for="floatingPassword">Password</label>
+                       </div>
+                       <button type="submit" name="loginbutton" value="Login" class="btn btn-primary">Submit</button>
+                 </div>
+              </div>
+            </div>
+
+
+            </form>'; //if there isn't then the login page is displayed
+}
+else
+{
+    echo '
+            
+            <div class="col-md-6">
+                <div class="h-100 p-5 bg-body-tertiary border rounded-3">
+                    <h2>
+                        You are logged in as ' .  $_SESSION["login"] . '
+                    </h2>
+                    <p>Press the button below to log out</p>
+                    <p>
+                        <form method="post" action="" class="form text-primary">
+                            <input type="submit" name="logoutbutton" value="Logout">
+                        </form>
+                    </p>
+                </div>
+            </div>
+            '; //else the user is already logged in and the logout page is displayed instead
+}
+?>
+
+<?php require('template/footer.phtml') ?>

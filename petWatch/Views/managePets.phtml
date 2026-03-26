@@ -1,0 +1,82 @@
+<?php require('template/header.phtml') ?>
+
+
+<div class="row">
+<!--    //Creates a table for every pet that a user has-->
+    <table class = "table table-bordered">
+<!--        //table names-->
+        <thead><tr><th>ID</th><th>Pet Name</th><th>Species</th><th>Breed</th><th>Color</th><th>Status</th><th>Change status</th></tr></thead>
+        <tbody>
+<!--        //checks to see if the user has any pets to display-->
+        <?php if (!empty($view->petsDataSet)) : ?>
+<!--            //gets each pets data one by one-->
+            <?php foreach ($view->petsDataSet as $petsData) : ?>
+                <tr>
+                    <td><?= htmlspecialchars($petsData['pet_id'] ?? '-') ?></td>
+                    <td><?= htmlspecialchars($petsData['pet_name'] ?? '-') ?></td>
+                    <td><?= htmlspecialchars($petsData['species'] ?? '-') ?></td>
+                    <td><?= htmlspecialchars($petsData['breed'] ?? '-') ?></td>
+                    <td><?= htmlspecialchars($petsData['color'] ?? '-') ?></td>
+                    <td><?= htmlspecialchars($petsData['status'] ?? '-') ?></td>
+                    <td>
+<!--                        //creates the change button to change the status of a pet-->
+                        <?php if (!empty($petsData['pet_id'])) : ?>
+                            <form method="GET" action="" role="search">
+                                <input type="hidden" name="pet_id" value="<?= $petsData['pet_id'] ?>">
+                                <input type="hidden" name="status" value="<?= $petsData['status'] ?>">
+                                <button type="submit" name="changeButton" class="btn btn-sm btn-primary">Change</button>
+                            </form>
+<!--                            //adds a dash to the table if there is nothing to display-->
+                        <?php else : ?>
+                            -
+                        <?php endif; ?>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+<!--            //in case there is nothing to display this message is displayed instead-->
+        <?php else : ?>
+            <tr>
+                <td colspan="7">No pets found for this user.</td>
+            </tr>
+        <?php endif; ?>
+        <div class="col-md-6">
+<!--            //creates the form from which user can create a new post about their pet-->
+            <div class="h-100 p-5 bg-body-tertiary border rounded-3">
+                <h1>Add new pet</h1>
+                <form method="GET" action="">
+                    <div class="mb-3">
+                        <label for="petName" class="form-label">Pets Name</label>
+                        <input type="text" class="form-control" id="petName">
+                    </div>
+                    <div class="mb-3">
+                        <label for="petDescription" class="form-label">Enter your pets description</label>
+                        <textarea class="form-control" id="petDescription" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="petSpecies" class="form-label">Pets Species</label>
+                        <input type="text" class="form-control" id="petSpecies">
+                    </div>
+                    <div class="mb-3">
+                        <label for="petBreed" class="form-label">Pets Breed</label>
+                        <input type="text" class="form-control" id="petBreed">
+                    </div>
+                    <div class="mb-3">
+                        <label for="petName" class="form-label">Pets Name</label>
+                        <input type="text" class="form-control" id="petName">
+                    </div>
+                    <div class="mb-3">
+                        <label for="petName" class="form-label">Pets Type</label>
+                        <input type="text" class="form-control" id="petType">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="formFile" class="form-label">Upload picture of your pet</label>
+                        <input class="form-control" type="file" id="formFile">
+                    </div>
+                    <input class="btn btn-primary" type="submit" value="Submit">
+                </form>
+            </div>
+        </div>
+        </tbody>
+    </table>
+</div>

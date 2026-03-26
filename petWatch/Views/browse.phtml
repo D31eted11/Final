@@ -1,0 +1,72 @@
+<?php require('template/header.phtml') ?>
+<div class="col-md-13">
+    <div class="h-100 p-5 bg-body-tertiary border rounded-3">
+        <form class="row g-3" role="search" action="" method="GET">
+            <div class="col-md-4">
+<!--                //creates the search bar and makes it so an input is required-->
+                <input class="form-control me-2" type="search" name="search" placeholder="Search" aria-label="Search" required onkeyup = "showHint(this.value)">
+            </div>
+            <p>Suggestions: <span id = "txtHint"></span></p>
+            <div class="col-md-2">
+<!--                //creates the submit button-->
+                <button class="btn btn-outline-success" type="submit">Search</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+
+<div class="row row-cols-1 row-cols-sm2 row-ols-md-3 g-3">
+    <div class="col"
+</div>
+<main>
+    <div id="map"></div>
+    <div class="album py-5 bg-body-tertiary">
+        <div class="container">
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+<!--                //retrives every pet within the database-->
+                <?php foreach ($view -> petsDataSet as $petsData) {
+//                    creates a full body link to the pets view page
+                    // displays all the information of a particular pet in a neat card that a user can click on
+
+                    echo '<a href="viewPetProfile.php?petID=' . $petsData->getID() . '" style="text-decoration: none; color:inherit;"> 
+                            <div class = "col">
+                            <div class = "card shadow-sm">
+                            <img src="' . htmlspecialchars($petsData->getPhotoUrl()) . '" alt="' . htmlspecialchars($petsData->getName()) . '" class="bd-placeholder-img card-img-top" style="object-fit: cover; height: 225px; width: 100%;"> 
+
+                            <div class = "card-body">
+                            
+                                    <h1 class="card-head">
+                                      ' . $petsData->getName() . ' 
+                                    </h1>
+                                    
+                                    <p class = "card-text">
+                                    
+                                      '. $petsData->getDescription() . ' 
+                                      <p></p>
+                                      
+                                      ' . $petsData->getSpecies() . ' 
+                                      
+                                      ' . $petsData->getBreed() . ' 
+                                      
+                                      ' . $petsData->getColor() . ' 
+                                      <p></p>
+                                      
+                                      ' . $petsData->getStatus() . '   
+                                    </p>
+                                    
+                            </div>
+                            </div>
+                            </div>
+                            </a>';
+                } ?>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="js/map.js"></script>
+<?php require('template/footer.phtml') ?>
+

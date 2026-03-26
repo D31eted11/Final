@@ -1,0 +1,79 @@
+<?php require('template/header.phtml') ?>
+
+<a href="browse.php">
+    <button type="button" class="btn btn-primary">Return</button>
+</a>
+<main>
+    <div class = "row">
+        <div class = "col-lg-8">
+<!--            //gets the pets status and displays it-->
+            <h1><?php echo htmlspecialchars($view->pet->getStatus()); ?> </h1>
+        </div>
+        <div class = "col-lg-8">
+<!--            //checks to see if a pet has a photo-->
+            <?php if ($view->pet->getPhotoUrl()): ?>
+                <div class="card-mb-4">
+<!--                    //if there is a photo it gets it and displays it-->
+                    <img src="<?php echo htmlspecialchars($view->pet->getPhotoUrl()); ?>" class="card-img-top">
+                </div>
+            <?php endif; ?>
+        </div>
+        <div class = "col-lg-8">
+            <div class="card-mb-4">
+                <h2>Description</h2>
+<!--                //gets a pets description-->
+                <p><?php echo htmlspecialchars($view->pet->getDescription());?></p>
+            </div>
+        </div>
+        <div class = "col-lg-8">
+            <div class = "card-mb-4">
+                <h2>Sightings</h2>
+<!--                //checks to see if there are any sightings for the pet-->
+                <?php if (!empty($view->sightings)): ?>
+<!--                    //if there are sightings it will display them all-->
+                    <?php foreach ($view->sightings as $sighting): ?>
+                        <div class="sighting-entry mb-3 p-3 border rounded">
+                            <p>
+                                <strong>Date:</strong>
+                                <?= htmlspecialchars($sighting->timestamp ?? '') ?><br>
+
+                                <?= htmlspecialchars($sighting->comment ?? '') ?><br>
+                                <strong>Location:</strong>
+                                <?= htmlspecialchars($sighting->latitude ?? '') ?>
+                                <?= htmlspecialchars($sighting->longitude ?? '')?><br>
+                            </p>
+                        </div>
+                    <?php endforeach; ?>
+<!--                    // if no sightings for a pet then this message will be displayed instead-->
+                <?php else: ?>
+                    <p>No sightings found for this pet.</p>
+                <?php endif; ?>
+            </div>
+        </div>
+<!--        //checks to see if there is any user logged in and if there is then the add sighting box will be displayed-->
+        <?php if (isset($_SESSION["login"])): ?>
+        <div class = "col-lg-8">
+            <div class = "card-mb-4">
+<!--                code for adding a sighting to a specific pet-->
+                <h2>Add new sighting</h2>
+                <form name="addSighting" method="POST">
+                    <input type="hidden" name="petID" value="<?php echo htmlspecialchars($view->pet->getID()); ?>">
+                    <div class="mb-3">
+                        <label for="Sighting" class="form-label">Enter Sighting</label>
+                        <textarea class="form-control" name="comment" id="Sighting" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="Longitude" class="form-label">Longitude</label>
+                        <input type="text" class="form-control" name="longitude" id="Longitude">
+                    </div>
+                    <div class="mb-3">
+                        <label for="Latitude" class="form-label">Latitude</label>
+                        <input type="text" class="form-control" name="latitude" id="Latitude">
+                    </div>
+                    <button type="submit" name="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+        </div>
+        <?php endif; ?>
+    </div>
+</main>
